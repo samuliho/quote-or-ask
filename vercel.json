@@ -3,6 +3,7 @@
   "framework": null,
   "buildCommand": "",
   "outputDirectory": "demo/site",
+  "regions": ["arn1"],
   "functions": {
     "api/price.py": {
       "maxDuration": 20,

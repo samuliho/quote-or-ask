@@ -37,7 +37,7 @@ a { color: inherit; text-underline-offset: .18em; }
 .languages [aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
 
 .opening { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: 1rem var(--gap); align-items: end; padding: .5rem 0 2.25rem; }
-h1 { font: 800 clamp(3.25rem, 7.4vw, 7rem)/.86 "Sofia Sans Extra Condensed", "DIN Condensed", sans-serif; letter-spacing: -.012em; text-wrap: balance; }
+h1 { font: 800 clamp(2.6rem, 5.6vw, 5.25rem)/.92 "Sofia Sans Extra Condensed", "DIN Condensed", sans-serif; letter-spacing: -.012em; text-wrap: balance; }
 .opening p { font-size: 1.1875rem; padding-bottom: .3rem; text-wrap: pretty; }
 
 .processes { display: flex; flex-wrap: wrap; gap: .25rem 2rem; border-bottom: 2px solid var(--reseda-light); }

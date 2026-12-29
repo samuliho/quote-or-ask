@@ -1,6 +1,6 @@
 export const TEXT = {
   fi: {
-    page: "Quote-or-ask: hinta vasta, kun tiedot riittävät",
+    page: "Quote-or-ask: automatisoitu hinnoittelutyökalu",
     processes: "Valmistustapa", request: "Tarjouspyyntö", senders: "Pyynnöt", part: "Osa", answer: "Vastaus",
     drawing: "Piirustuksen otsikkotaulu",
     hint: "Napauta korostettua kohtaa, niin se poistuu pyynnöstä ja vastaus muuttuu.",
@@ -30,9 +30,9 @@ export const TEXT = {
     needFile: "Valitse ensin tiedosto.",
   },
   en: {
-    page: "Quote-or-ask: no price until the facts are in",
+    page: "Quote-or-ask: automated pricing tool",
     skip: "Skip to the demo",
-    title: "No price until the facts are in.",
+    title: "Automated pricing tool for a machine shop or 3D printing service",
     lede: "Quote-or-ask prices requests to machine shops and 3D printing services. The answer is always one of three: a price, a question for the customer, or a hand-over to a person.",
     sheet_metal: "Laser-cut sheet metal", fdm: "Bambu Lab printing", powder_bed: "Industrial powder bed printing", own: "Your own file",
     how: "Who decides what",

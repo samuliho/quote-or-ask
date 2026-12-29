@@ -61,8 +61,9 @@ out to run all 40. Every finished case is saved at once in `evals/results/runs.j
 command continues a run that stopped.
 
 - `--system mcp` (default): the assistant reads the request and calls this project's MCP server.
-- `--system prompt`: the comparison. The same assistant gets the measured part and the shop's rates
-  as files, and works out the price itself.
+- `--system prompt`: the comparison. The same assistant gets the measured part, the shop's rates
+  and `pricing-method.md`, which states the same formulas and rules as the code. It works out the
+  price itself, without a calculator.
 
 The assistant can only read files in a temporary folder that holds the email, the drawing and
 nothing that shows the case name or the answer key.

@@ -45,7 +45,7 @@ def test_the_answer_key_never_reaches_the_model(fake, system):
     code, calls, _ = fake("--cases", "023", "--system", system)
     assert code == 0
     [call] = calls
-    extra = ["part.yaml", "shop.yaml"] if system == "prompt" else []
+    extra = ["part.yaml", "pricing.md", "shop.yaml"] if system == "prompt" else []
     assert call["files"] == ["drawing.pdf", "email.txt", *extra]
     assert call["shared"] == ["part.dxf"]
     everything = json.dumps(call)

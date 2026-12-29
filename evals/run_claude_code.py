@@ -7,7 +7,7 @@ case, so a run that stops can be continued with the same command.
 
 Two systems can be compared:
   mcp     the assistant reads the request and calls this project's MCP server
-  prompt  the same assistant gets the shop's price list and the measured part, but no tool
+  prompt  the same assistant gets the rates, the pricing method and the measured part, but no tool
 """
 
 from __future__ import annotations
@@ -37,6 +37,7 @@ from .score import Answer, Result, inputs, load_key, report, score
 ROOT = Path(__file__).parents[1]
 SHOP = ROOT / "shops/example.yaml"
 DEV = ROOT / "evals/dev"
+METHOD = ROOT / "evals/pricing-method.md"
 SERVER = "quote-or-ask"
 
 FIELDS = ["quantity", "material", "thickness", "bends", "infill", "unit", "file", "other"]
@@ -88,8 +89,8 @@ HOW = {
         "decision and the price."
     ),
     "prompt": (
-        "part.yaml holds what was measured from the part file {part}, and shop.yaml the shop's "
-        "rates. Work out the price from them."
+        "part.yaml holds what was measured from the part file {part}, shop.yaml the shop's rates "
+        "and pricing.md how the shop prices a part. Work out the price from them."
     ),
 }
 
@@ -107,6 +108,7 @@ def prepare(case: Path, folder: Path, system: str) -> tuple[Path, str]:
         facts = json.loads(json.dumps(asdict(measured)))
         (desk / "part.yaml").write_text(yaml.safe_dump(facts), encoding="utf-8")
         shutil.copy(SHOP, desk / "shop.yaml")
+        shutil.copy(METHOD, desk / "pricing.md")
     files = ", ".join(sorted(f.name for f in desk.iterdir()))
     how = HOW[system].format(part=part.name)
     return desk, TASK.format(files=files, how=how)

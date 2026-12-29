@@ -12,6 +12,10 @@ from .service import HERE
 
 
 class Local(handler, SimpleHTTPRequestHandler):
+    def do_GET(self) -> None:
+        side = handler if self.path.startswith("/api/") else SimpleHTTPRequestHandler
+        side.do_GET(self)
+
     def log_message(self, format: str, *args: Any) -> None:
         pass
 

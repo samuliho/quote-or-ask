@@ -143,6 +143,10 @@ def test_the_server_call():
     body = own(file_of("flange"), "sheet_metal", quantity=12, material="S235", thickness=8)
     status, answer = post(json.dumps(body).encode())
     assert (status, answer["decision"]) == (200, "quote")
+    with urllib.request.urlopen(
+        f"http://127.0.0.1:{server.server_port}/api/price?example=bracket"
+    ) as r:
+        assert json.load(r)["decision"] == "quote"
     assert post(b"not json")[0] == 400
     assert post(b"[1]")[0] == 400
     server.shutdown()

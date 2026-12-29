@@ -48,3 +48,21 @@ the tests, so a key that contradicts the rules fails the build.
 ## Change a case
 
 Edit `cases_dev.py`, then run `uv run python -m evals.build`.
+
+## Running an assistant on the cases
+
+```
+uv run --all-extras python -m evals.run_claude_code --cases 001 023 034
+```
+
+This sends the cases to Claude Code with the login of the person who runs it, so it uses that
+person's plan. An API key in the environment is ignored unless `--api-key` is given. Leave `--cases`
+out to run all 40. Every finished case is saved at once in `evals/results/runs.jsonl`, and the same
+command continues a run that stopped.
+
+- `--system mcp` (default): the assistant reads the request and calls this project's MCP server.
+- `--system prompt`: the comparison. The same assistant gets the measured part and the shop's rates
+  as files, and works out the price itself.
+
+The assistant can only read files in a temporary folder that holds the email, the drawing and
+nothing that shows the case name or the answer key.

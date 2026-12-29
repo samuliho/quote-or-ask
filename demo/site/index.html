@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote-or-ask: hinta vasta, kun tiedot riittävät</title>
+<meta name="description" content="Demo: ohjelma hinnoittelee konepajan ja tulostuspalvelun tarjouspyyntöjä. Se antaa hinnan, kysyy puuttuvan tiedon tai siirtää pyynnön ihmiselle.">
+<meta name="theme-color" content="#4d6245">
+<meta property="og:title" content="Quote-or-ask">
+<meta property="og:description" content="Hinta vasta, kun tiedot riittävät.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quote-or-ask.samulihokkanen.fi/">
+<meta property="og:image" content="https://quote-or-ask.samulihokkanen.fi/og.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sofia-sans-extra-condensed.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#bench" data-t="skip">Siirry demoon</a>
+<header class="top">
+  <span class="name">Quote-or-ask</span>
+  <div class="languages" role="group" aria-label="Kieli / Language">
+    <button type="button" data-language="fi" lang="fi">Suomeksi</button>
+    <button type="button" data-language="en" lang="en">In English</button>
+  </div>
+</header>
+<main>
+  <section class="opening">
+    <h1 data-t="title">Hinta vasta, kun tiedot riittävät.</h1>
+    <p data-t="lede">Quote-or-ask hinnoittelee konepajan ja tulostuspalvelun tarjouspyyntöjä. Vastaus on aina yksi kolmesta: hinta, kysymys asiakkaalle tai siirto ihmiselle.</p>
+  </section>
+
+  <div class="processes" role="group" aria-label="Valmistustapa" data-label="processes">
+    <button type="button" data-process="sheet_metal" data-t="sheet_metal">Laserleikattu ohutlevy</button>
+    <button type="button" data-process="fdm" data-t="fdm">Bambu Lab -tulostus</button>
+    <button type="button" data-process="powder_bed" data-t="powder_bed">Teollinen jauhepetitulostus</button>
+    <button type="button" data-process="own" data-t="own">Oma tiedosto</button>
+  </div>
+
+  <div class="bench" id="bench" tabindex="-1">
+    <section class="request" aria-label="Tarjouspyyntö" data-label="request">
+      <div class="senders" id="senders" role="group" aria-label="Pyynnöt" data-label="senders"></div>
+      <div class="letter" id="letter"></div>
+      <form class="letter" id="own" hidden></form>
+    </section>
+
+    <section class="part" aria-label="Osa" data-label="part">
+      <div class="view" id="view"></div>
+      <p class="measure" id="measure"></p>
+    </section>
+
+    <section class="answer" id="answer" aria-live="polite" aria-label="Vastaus" data-label="answer"></section>
+  </div>
+
+  <section class="notes">
+    <div>
+      <h2 data-t="how">Kuka päättää mitäkin</h2>
+      <dl>
+        <dt data-t="how1">Tekoäly lukee viestin</dt>
+        <dd data-t="how1b">Avustaja, kuten Claude, poimii viestistä ja piirustuksesta arvot ja lainaa jokaisesta asiakkaan omat sanat. Tässä demossa arvot on poimittu valmiiksi, eikä sivu käytä tekoälyä.</dd>
+        <dt data-t="how2">Koodi mittaa osan</dt>
+        <dd data-t="how2b">Leikkauspituus, lävistykset, särmäykset ja tilavuus lasketaan tiedostosta. Niitä ei arvata.</dd>
+        <dt data-t="how3">Säännöt päättävät</dt>
+        <dd data-t="how3b">Jos tieto puuttuu tai lähteet ovat ristiriidassa, hintaa ei anneta. Muuten hinta lasketaan yrityksen omasta hinnastosta, ja sama pyyntö saa aina saman hinnan.</dd>
+      </dl>
+    </div>
+    <div>
+      <h2 data-t="measured">Mitä mittaus kertoi</h2>
+      <p data-t="measured1">Claude käsitteli työkalulla 40 keksittyä pyyntöä. Päätös oli oikea 39 kertaa, eikä yksikään pyyntö saanut hintaa, jota sen ei olisi pitänyt saada.</p>
+      <p data-t="measured2">Vertailun vuoksi Claude laski samat pyynnöt ilman työkalua kirjallisen ohjeen ja valmiiden mittojen avulla. Silloin kaikki 40 menivät oikein. Pyynnöt olivat siis liian helppoja näyttämään, mitä työkalu lisää. Seuraavaksi tarvitaan ihmisten kirjoittamia, sekavampia pyyntöjä.</p>
+      <h2 data-t="limits">Rajat</h2>
+      <p><span data-t="limits1">Hinnasto on keksitty, joten nämä eivät ole markkinahintoja. Särmäysajan ennustaminen on vaikeaa:</span> <a href="https://arxiv.org/pdf/2605.12266" data-t="limits2">eräässä tutkimuksessa parhaankin mallin virhe oli noin 44 %</a><span data-t="limits3">. Siksi tarjouksessa näkyy myös hintahaarukka.</span></p>
+    </div>
+  </section>
+</main>
+<footer><span data-t="by">Tekijä</span> <a href="https://samulihokkanen.fi">Samuli Hokkanen</a></footer>
+<a class="peek" id="peek" href="#answer" hidden></a>
+<noscript><p class="noscript">Demo tarvitsee JavaScriptin. The demo needs JavaScript.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -41,7 +41,15 @@ class FlatPattern:
 Point = tuple[float, float]
 
 
-def measure_dxf(path: Path, unit_mm: float | None = None) -> FlatPattern:
+@dataclass(frozen=True)
+class Drawing:
+    curves: list[tuple[list[Point], bool]]  # points in mm, and whether the curve is closed
+    bend_lines: list[list[Point]]
+    duplicates: int
+    units_known: bool
+
+
+def read_dxf(path: Path, unit_mm: float | None = None) -> Drawing:
     """`unit_mm` is used only when the file does not state its own unit."""
     try:
         doc = ezdxf.readfile(path)
@@ -75,19 +83,29 @@ def measure_dxf(path: Path, unit_mm: float | None = None) -> FlatPattern:
     if not curves:
         raise UnreadableFile(f"{path.name} has no contours to cut")
 
-    contours, open_ends = _join(curves)
-    xs = [x for points, _ in curves for x, _ in points]
-    ys = [y for points, _ in curves for _, y in points]
+    return Drawing(
+        curves=curves,
+        bend_lines=bend_lines,
+        duplicates=sum(n - 1 for n in seen.values()),
+        units_known=stated is not None,
+    )
+
+
+def measure_dxf(path: Path, unit_mm: float | None = None) -> FlatPattern:
+    drawing = read_dxf(path, unit_mm)
+    contours, open_ends = _join(drawing.curves)
+    xs = [x for points, _ in drawing.curves for x, _ in points]
+    ys = [y for points, _ in drawing.curves for _, y in points]
     return FlatPattern(
         width=max(xs) - min(xs),
         height=max(ys) - min(ys),
-        cut_length=sum(_length(points) for points, _ in curves),
+        cut_length=sum(_length(points) for points, _ in drawing.curves),
         contours=contours,
-        bends=_count_bends(bend_lines),
-        longest_bend=max((_length(b) for b in bend_lines), default=0.0),
+        bends=_count_bends(drawing.bend_lines),
+        longest_bend=max((_length(b) for b in drawing.bend_lines), default=0.0),
         open_ends=open_ends,
-        duplicates=sum(n - 1 for n in seen.values()),
-        units_known=stated is not None,
+        duplicates=drawing.duplicates,
+        units_known=drawing.units_known,
     )
 
 

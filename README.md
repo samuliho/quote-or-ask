@@ -10,6 +10,13 @@ or contradictory, and **refer** to a person when the shop has no price for the j
 > On these cases Claude decided right in 39 of 40 with the tool and in 40 of 40 without it, so the
 > cases are too easy to show what the tool is worth. See the [results](evals/results/README.md).
 
+## Demo
+
+**[quote-or-ask.samulihokkanen.fi](https://quote-or-ask.samulihokkanen.fi)** shows nine made-up
+requests, and prices your own DXF, STL or 3MF file. Take a value out of a request and the price turns
+into a question. The page uses no language model: the values in the messages were marked in advance.
+To run it on your own computer: `uv run python -m demo.serve`.
+
 ## Try it
 
 Needs [uv](https://docs.astral.sh/uv/).

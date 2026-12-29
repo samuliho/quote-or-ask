@@ -31,7 +31,17 @@ mcp = [
 ]
 
 [dependency-groups]
-dev = ["reportlab>=4", "shapely>=2", "mapbox-earcut>=1", "pytest>=8", "ruff>=0.9", "mypy>=1.14", "types-PyYAML", "lxml-stubs"]
+dev = [
+    "reportlab>=4",
+    "shapely>=2",
+    "mapbox-earcut>=1",
+    "pytest>=8",
+    "ruff>=0.9",
+    "mypy>=1.14",
+    "types-PyYAML",
+    "lxml-stubs",
+    "manifold3d>=4.0.0",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -49,6 +59,7 @@ pythonpath = [".", "tests"]
 select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
 [tool.ruff.lint.per-file-ignores]
 "evals/cases_*.py" = ["E501"]  # customer emails keep their own line breaks
+"demo/texts.py" = ["RUF001"]  # × is meant
 
 [tool.mypy]
 strict = true

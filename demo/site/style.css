@@ -129,6 +129,7 @@ h1 { font: 800 clamp(2.6rem, 5.6vw, 5.25rem)/.92 "Sofia Sans Extra Condensed", "
 .notes p, footer p { max-width: 60ch; text-wrap: pretty; }
 .notes p + p { margin-top: .75rem; }
 footer { padding: 1.75rem 0 2.75rem; border-top: 2px solid var(--reseda-light); }
+footer p + p { margin-top: .5rem; }
 .noscript { padding: 1rem 0; }
 .peek { display: none; }
 

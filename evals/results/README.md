@@ -3,8 +3,8 @@
 ## 2026-12-29, development cases, with and without the tool
 
 Claude Code 2.1.358, `claude-opus-5-6`, medium effort, one run per case. With the tool the assistant
-used the MCP server (commit `0c11789`). Without it the assistant got the measured part, the rates and
-the [pricing method](../pricing-method.md) as files and did the arithmetic itself (commit `d7103ae`).
+used the MCP server (commit `0c89b0a`). Without it the assistant got the measured part, the rates and
+the [pricing method](../pricing-method.md) as files and did the arithmetic itself (commit `1f165c0`).
 
 | Measure | With the tool | Without |
 | --- | --- | --- |

@@ -42,6 +42,7 @@ export const TEXT = {
     limits1: "The price list is invented, so these are not market prices. Bending time is hard to estimate in advance:",
     limits2: "in one study even the best model missed by about 44%",
     limits3: ". That is why the quote also shows a price range.",
+    source: "Source code on GitHub",
     by1: "I am Samuli Hokkanen and this is my demo project. If the subject interests you, you can reach me at",
     processes: "Process", request: "Request", senders: "Requests", customer: (n) => `Customer ${n}`, part: "Part", answer: "Answer",
     drawing: "The drawing's title block",

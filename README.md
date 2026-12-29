@@ -7,7 +7,8 @@ project is about that decision: **quote** when the sources agree, **ask** when s
 or contradictory, and **refer** to a person when the shop has no price for the job.
 
 > **Status: early.** The pricing core, three processes, an MCP server and 40 evaluation cases work.
-> No assistant has been measured against the cases yet, so there are no results to report.
+> On these cases Claude decided right in 39 of 40 with the tool and in 40 of 40 without it, so the
+> cases are too easy to show what the tool is worth. See the [results](evals/results/README.md).
 
 ## Try it
 

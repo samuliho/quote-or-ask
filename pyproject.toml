@@ -17,12 +17,18 @@ dependencies = [
 
 [project.scripts]
 quote-or-ask = "quote_or_ask.cli:main"
+quote-or-ask-mcp = "quote_or_ask.mcp_server:main"
 
 # A process is found through this entry point group, so a separate package can add its own.
 [project.entry-points."quote_or_ask.processes"]
 sheet_metal = "quote_or_ask.processes.sheet_metal:SheetMetal"
 fdm = "quote_or_ask.processes.fdm:FilamentPrinting"
 powder_bed = "quote_or_ask.processes.powder_bed:PowderBed"
+
+[project.optional-dependencies]
+mcp = [
+    "mcp>=2.4.1",
+]
 
 [dependency-groups]
 dev = ["reportlab>=4", "shapely>=2", "mapbox-earcut>=1", "pytest>=8", "ruff>=0.9", "mypy>=1.14", "types-PyYAML", "lxml-stubs"]

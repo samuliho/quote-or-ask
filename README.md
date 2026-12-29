@@ -6,9 +6,8 @@ A misread quantity or thickness costs a shop more than one extra question to the
 project is about that decision: **quote** when the sources agree, **ask** when something is missing
 or contradictory, and **refer** to a person when the shop has no price for the job.
 
-> **Status: early.** The pricing core, three processes and 40 evaluation cases work. The language
-> model that reads emails and drawings is not built yet, so there are no results to report.
-> For now a request is a small YAML file.
+> **Status: early.** The pricing core, three processes, an MCP server and 40 evaluation cases work.
+> No assistant has been measured against the cases yet, so there are no results to report.
 
 ## Try it
 
@@ -54,6 +53,46 @@ ASK  Laser cut and bent sheet metal
 4. **Plain code** calculates the cost from the shop's own rates. The same input always gives the
    same price, and every line shows what it is based on.
 
+## Use it from an assistant (MCP)
+
+The tool does not need access to a mailbox. An assistant that the company already uses reads one
+request and passes on what it says. The server then measures the file and applies the rules.
+
+```
+uv sync --extra mcp
+uv run quote-or-ask-mcp --shop shops/example.yaml --files path/to/parts
+```
+
+For Claude Desktop, add this to the MCP servers in its configuration file:
+
+```json
+{
+  "mcpServers": {
+    "quote-or-ask": {
+      "command": "uv",
+      "args": ["run", "--directory", "/path/to/quote-or-ask", "--extra", "mcp",
+               "quote-or-ask-mcp", "--shop", "shops/example.yaml", "--files", "/path/to/parts"]
+    }
+  }
+}
+```
+
+What the server does not leave to the assistant:
+
+- Every value from an email must come with the customer's exact words. Words that are not in the
+  email are rejected.
+- The assistant may report what the email and the drawing say, but not settle a disagreement. Only a
+  value marked as confirmed by the user does that. The server cannot see who typed it, so review the
+  call before you approve it.
+- Values from a drawing are not checked against the drawing yet.
+
+The server runs locally over stdio. Microsoft 365 Copilot and Gemini Enterprise need a hosted server
+with sign-in, which is not built.
+
+`--files` is a folder of parts that the assistant may name instead of sending. A small DXF also fits
+in the call itself. MCP's own [file transfer](https://blog.modelcontextprotocol.io/posts/exploring-file-uploads-and-downloads-in-mcp/)
+is still a draft.
+
 ## Processes
 
 | Process | Reads | Priced by |
@@ -88,6 +127,7 @@ often a system gives a price when it should not. 20 more cases are planned as a 
 ## Development
 
 ```
+uv sync --all-extras
 uv run pytest && uv run mypy && uv run ruff check .
 ```
 

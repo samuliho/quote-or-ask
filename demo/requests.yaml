@@ -1,62 +1,46 @@
 # The demo's customers. [words](field=value) marks what an assistant would read from the message.
-# The people and their orders are made up.
+# The orders are made up.
 - id: bracket
   process: sheet_metal
-  sender: Petri
   subject: {fi: Moottorikannakkeet, en: Motor brackets}
   email:
     fi: |-
       Hei!
 
       Tarvitsemme [50](quantity=50) moottorikannaketta. Aine on [S235](material=S235) ja paksuus [3 mm](thickness=3). Särmäykset on merkitty DXF-tiedostoon.
-
-      Terveisin Petri
     en: |-
       Hi,
 
       We need [50](quantity=50) motor brackets in [S235](material=S235), [3 mm](thickness=3) thick. The bends are marked in the DXF file.
-
-      Regards, Petri
 - id: vent-cover
   process: sheet_metal
-  sender: Hanna
   subject: {fi: Ritiläkannet, en: Vent covers}
   email:
     fi: |-
       Moi,
 
       saisinko hinnan [20](quantity=20) ritiläkannelle? [Alumiinia](material=EN AW-5754), vahvuus [2 mm](thickness=2). Piirustus on liitteenä.
-
-      Hanna
     en: |-
       Hello,
 
       could I have a price for [20](quantity=20) vent covers? [Aluminium](material=EN AW-5754), [2 mm](thickness=2) thick. Drawing attached.
-
-      Hanna
   drawing:
     - {field: material, value: EN AW-5754, shown: EN AW-5754}
     - {field: thickness, value: 3, shown: 3 mm}
 - id: flange
   process: sheet_metal
-  sender: Mikael
   subject: {fi: Laipat maalattuna, en: Painted flanges}
   email:
     fi: |-
       Hei,
 
       [12](quantity=12) laippaa, [S235](material=S235), [8 mm](thickness=8). [Jauhemaalaus sinisellä RAL 5010](other=jauhemaalaus RAL 5010) kuuluu tilaukseen.
-
-      Mikael
     en: |-
       Hello,
 
       [12](quantity=12) flanges, [S235](material=S235), [8 mm](thickness=8). The order includes [powder coating in blue, RAL 5010](other=powder coating RAL 5010).
-
-      Mikael
 - id: sensor-lid
   process: fdm
-  sender: Elina
   subject: {fi: Anturikotelon kannet, en: Sensor housing lids}
   email:
     fi: |-
@@ -64,95 +48,70 @@
 
       Tulostaisitteko [12](quantity=12) kantta anturikoteloihin? [ASA](material=ASA) olisi hyvä, koska kotelot ovat ulkona ympäri vuoden.
 
-      Kiitos, Elina
+      Kiitos!
     en: |-
       Hi!
 
       Could you print [12](quantity=12) lids for our sensor housings? [ASA](material=ASA) would be good, because they stay outdoors all year.
 
-      Thanks, Elina
+      Thanks!
 - id: cable-clip
   process: fdm
-  sender: Oskari
   subject: {fi: Johtopidikkeitä, en: Cable clips}
   email:
     fi: |-
       Terve,
 
       tarvitsisin muutaman kymmenen johtopidikettä. [PETG](material=PETG) käy hyvin.
-
-      Oskari
     en: |-
       Hi,
 
       I need a few dozen cable clips. [PETG](material=PETG) is fine.
-
-      Oskari
 - id: funnel
   process: fdm
-  sender: Saara
   subject: {fi: Suppilo kahvimyllyyn, en: Coffee grinder funnel}
   email:
     fi: |-
       Hei,
 
       meillä on kahvila ja tarvitsemme [4](quantity=4) suppiloa myllyihin. [PLA](material=PLA) riittää, mutta suppilon pitää olla [elintarvikekelpoinen](other=elintarvikekelpoinen).
-
-      Saara
     en: |-
       Hi,
 
       we run a café and need [4](quantity=4) funnels for our grinders. [PLA](material=PLA) will do, but they have to be [food safe](other=food safe).
-
-      Saara
 - id: pipe-clamp
   process: powder_bed
-  sender: Henrik
   subject: {fi: Putkikiinnikkeet, en: Pipe clamps}
   email:
     fi: |-
       Hei,
 
       pyydän tarjousta [150](quantity=150) putkikiinnikkeestä. Materiaali on [PA12](material=PA12).
-
-      Terveisin Henrik
     en: |-
       Hello,
 
       please quote [150](quantity=150) pipe clamps in [PA12](material=PA12).
-
-      Regards, Henrik
 - id: impeller
   process: powder_bed
-  sender: Aino
   subject: {fi: Juoksupyörät, en: Impellers}
   email:
     fi: |-
       Hei!
 
       [30](quantity=30) juoksupyörää, [PA12](material=PA12). Vein mallin uudesta ohjelmasta, toivottavasti se aukeaa.
-
-      Aino
     en: |-
       Hi!
 
       [30](quantity=30) impellers in [PA12](material=PA12). I exported the model from a new program, so I hope it opens.
-
-      Aino
 - id: air-duct
   process: powder_bed
-  sender: Ville
   subject: {fi: Ilmakanavat, en: Air ducts}
   email:
     fi: |-
       Moi,
 
       tarvitaan [2](quantity=2) ilmakanavaa protoon, [PA12](material=PA12). Yhtenä kappaleena, kiitos.
-
-      Ville
     en: |-
       Hi,
 
       we need [2](quantity=2) air ducts for a prototype, [PA12](material=PA12). In one piece, please.
-
-      Ville

@@ -98,10 +98,10 @@ function choose(example) {
 
 function senders() {
   const here = data.examples.filter((e) => e.process === state.process);
-  $("senders").replaceChildren(...here.map((example) => {
-    const button = make("button", { type: "button", textContent: example.sender, on: { click: () => {
+  $("senders").replaceChildren(...here.map((example, i) => {
+    const button = make("button", { type: "button", textContent: t("customer")(i + 1), on: { click: () => {
       choose(example);
-      [...$("senders").children].find((b) => b.textContent === example.sender)?.focus();
+      $("senders").children[i].focus();
     } } });
     press(button, example === state.example);
     return button;

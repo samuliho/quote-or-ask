@@ -31,7 +31,6 @@ def data() -> dict[str, Any]:
             {
                 "id": example,
                 "process": request["process"],
-                "sender": request["sender"],
                 "subject": request["subject"],
                 "email": request["email"],
                 "drawing": request.get("drawing", []),

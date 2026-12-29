@@ -126,12 +126,9 @@ h1 { font: 800 clamp(2.6rem, 5.6vw, 5.25rem)/.92 "Sofia Sans Extra Condensed", "
 
 .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem calc(var(--gap) * 2); padding: 3rem 0 3.5rem; border-top: 2px solid var(--reseda-light); }
 .notes h2 { font: 700 2.25rem/1 "Sofia Sans Extra Condensed", "DIN Condensed", sans-serif; margin-bottom: .9rem; }
-.notes p, .notes dd { max-width: 60ch; text-wrap: pretty; }
+.notes p, footer p { max-width: 60ch; text-wrap: pretty; }
 .notes p + p { margin-top: .75rem; }
-.notes p + h2 { margin-top: 2rem; }
-.notes dt { font-weight: 700; }
-.notes dd + dt { margin-top: 1rem; }
-footer { padding: 1.25rem 0 2.5rem; }
+footer { padding: 1.75rem 0 2.75rem; border-top: 2px solid var(--reseda-light); }
 .noscript { padding: 1rem 0; }
 .peek { display: none; }
 
@@ -154,6 +151,7 @@ footer { padding: 1.25rem 0 2.5rem; }
   .view { min-height: 0; aspect-ratio: 1 / .72; }
   .answer { scroll-margin-top: 1rem; }
   .notes { grid-template-columns: minmax(0, 1fr); }
+  .senders button { padding-inline: .6rem; white-space: nowrap; }
   footer { padding-bottom: 5.5rem; }
   .peek:not([hidden]) { display: flex; justify-content: space-between; gap: 1rem; position: fixed; inset: auto 0 0; padding: .85rem var(--gap); color: var(--ink); font-weight: 700; text-decoration: none; z-index: 4; }
   .peek.quote { background: var(--quote); } .peek.ask { background: var(--ask); } .peek.refer { background: var(--refer); }

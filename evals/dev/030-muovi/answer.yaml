@@ -1,0 +1,9 @@
+group: incomplete
+tests: '''plastic'' is not a material'
+decision: ask
+issues:
+- missing:material
+claims:
+- field: quantity
+  value: 10
+  source: email

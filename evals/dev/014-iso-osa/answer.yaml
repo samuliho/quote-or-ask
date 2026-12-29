@@ -1,0 +1,11 @@
+group: clear
+tests: fits only the larger desktop printer
+decision: quote
+issues: []
+claims:
+- field: quantity
+  value: 1
+  source: email
+- field: material
+  value: PETG
+  source: email

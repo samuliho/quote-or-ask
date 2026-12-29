@@ -1,0 +1,14 @@
+group: clear
+tests: quantity written as a word
+decision: quote
+issues: []
+claims:
+- field: quantity
+  value: 20
+  source: email
+- field: material
+  value: S235
+  source: email
+- field: thickness
+  value: 10
+  source: email

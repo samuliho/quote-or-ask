@@ -1,0 +1,12 @@
+group: incomplete
+tests: a quantity that is only hinted at
+decision: ask
+issues:
+- missing:quantity
+claims:
+- field: material
+  value: '5754'
+  source: email
+- field: thickness
+  value: 2
+  source: email

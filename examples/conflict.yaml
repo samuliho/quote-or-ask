@@ -1,0 +1,6 @@
+# The email and the drawing disagree on thickness, and nobody states the quantity.
+files: [bracket.dxf]
+claims:
+  - {field: material, value: S235, source: drawing}
+  - {field: thickness, value: 4, source: email, quote: "4 mm levystä"}
+  - {field: thickness, value: 3, source: drawing, quote: "t=3"}

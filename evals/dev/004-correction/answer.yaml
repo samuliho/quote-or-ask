@@ -1,0 +1,14 @@
+group: clear
+tests: the customer corrects the quantity in the same email
+decision: quote
+issues: []
+claims:
+- field: quantity
+  value: 45
+  source: email
+- field: material
+  value: EN AW-5754
+  source: email
+- field: thickness
+  value: 5
+  source: email

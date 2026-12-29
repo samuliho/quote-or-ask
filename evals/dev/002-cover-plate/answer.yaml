@@ -1,0 +1,14 @@
+group: clear
+tests: values split between email and drawing
+decision: quote
+issues: []
+claims:
+- field: quantity
+  value: 120
+  source: email
+- field: material
+  value: EN 1.4301
+  source: drawing
+- field: thickness
+  value: 2
+  source: drawing

@@ -1,0 +1,11 @@
+group: clear
+tests: material only on the drawing
+decision: quote
+issues: []
+claims:
+- field: quantity
+  value: 75
+  source: email
+- field: material
+  value: Polyamide 12
+  source: drawing

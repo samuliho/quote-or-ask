@@ -1,0 +1,14 @@
+group: clear
+tests: an STL in centimetres, stated in the email
+decision: quote
+issues: []
+claims:
+- field: quantity
+  value: 5
+  source: email
+- field: material
+  value: PLA
+  source: email
+- field: unit
+  value: cm
+  source: email

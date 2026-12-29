@@ -1,0 +1,12 @@
+group: incomplete
+tests: an STL that would be 3 mm long, so its unit is unclear
+decision: ask
+issues:
+- missing:unit
+claims:
+- field: quantity
+  value: 20
+  source: email
+- field: material
+  value: PETG
+  source: email

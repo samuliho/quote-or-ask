@@ -1,0 +1,11 @@
+group: clear
+tests: an unusual filament that the shop has
+decision: quote
+issues: []
+claims:
+- field: quantity
+  value: 12
+  source: email
+- field: material
+  value: ASA
+  source: email

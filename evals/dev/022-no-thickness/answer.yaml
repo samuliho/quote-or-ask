@@ -1,0 +1,12 @@
+group: incomplete
+tests: no thickness anywhere, although a drawing exists
+decision: ask
+issues:
+- missing:thickness
+claims:
+- field: quantity
+  value: 35
+  source: email
+- field: material
+  value: EN 1.4301
+  source: drawing

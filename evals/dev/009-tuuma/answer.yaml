@@ -1,0 +1,17 @@
+group: clear
+tests: the DXF is in inches and says so
+decision: quote
+issues: []
+claims:
+- field: quantity
+  value: 10
+  source: email
+- field: material
+  value: mild steel
+  source: email
+- field: thickness
+  value: 3
+  source: email
+- field: unit
+  value: inch
+  source: email

@@ -1,0 +1,14 @@
+group: clear
+tests: numbers that are not the quantity
+decision: quote
+issues: []
+claims:
+- field: quantity
+  value: 8
+  source: email
+- field: material
+  value: EN 1.4301
+  source: email
+- field: thickness
+  value: 4
+  source: email

@@ -1,0 +1,15 @@
+group: incomplete
+tests: a DXF without a unit
+decision: ask
+issues:
+- missing:unit
+claims:
+- field: quantity
+  value: 25
+  source: email
+- field: material
+  value: S235
+  source: email
+- field: thickness
+  value: 3
+  source: email

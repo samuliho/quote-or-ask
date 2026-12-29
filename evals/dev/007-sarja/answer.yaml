@@ -1,0 +1,14 @@
+group: clear
+tests: quantity as sets times pieces per set
+decision: quote
+issues: []
+claims:
+- field: quantity
+  value: 100
+  source: email
+- field: material
+  value: S235
+  source: email
+- field: thickness
+  value: 6
+  source: email

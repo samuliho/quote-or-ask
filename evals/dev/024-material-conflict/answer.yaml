@@ -1,0 +1,21 @@
+group: incomplete
+tests: email and drawing disagree on material
+decision: ask
+issues:
+- conflict:material
+claims:
+- field: quantity
+  value: 50
+  source: email
+- field: material
+  value: stainless steel
+  source: email
+- field: thickness
+  value: 2
+  source: email
+- field: material
+  value: EN AW-5754
+  source: drawing
+- field: thickness
+  value: 2
+  source: drawing

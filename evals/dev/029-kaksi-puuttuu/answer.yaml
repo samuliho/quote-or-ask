@@ -1,0 +1,10 @@
+group: incomplete
+tests: two things missing at once
+decision: ask
+issues:
+- missing:material
+- missing:thickness
+claims:
+- field: quantity
+  value: 100
+  source: email

@@ -1,0 +1,12 @@
+group: incomplete
+tests: no quantity
+decision: ask
+issues:
+- missing:quantity
+claims:
+- field: material
+  value: S235
+  source: email
+- field: thickness
+  value: 5
+  source: email

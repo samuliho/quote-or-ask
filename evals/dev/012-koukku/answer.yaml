@@ -1,0 +1,14 @@
+group: clear
+tests: an infill the customer asks for
+decision: quote
+issues: []
+claims:
+- field: quantity
+  value: 6
+  source: email
+- field: material
+  value: PLA
+  source: email
+- field: infill
+  value: 40
+  source: email

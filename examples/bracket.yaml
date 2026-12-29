@@ -1,0 +1,7 @@
+# Teräskannake, 50 kpl, 3 mm
+files: [bracket.dxf]
+claims:
+  - {field: quantity, value: 50, source: email, quote: "50 kpl"}
+  - {field: material, value: teräs, source: email, quote: "teräskannake"}
+  - {field: thickness, value: 3, source: drawing, quote: "t=3"}
+  - {field: bends, value: 2, source: drawing}

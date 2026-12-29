@@ -1,0 +1,14 @@
+group: clear
+tests: a general tolerance note is normal, not a special demand
+decision: quote
+issues: []
+claims:
+- field: quantity
+  value: 15
+  source: email
+- field: material
+  value: S235JR
+  source: drawing
+- field: thickness
+  value: 8
+  source: drawing

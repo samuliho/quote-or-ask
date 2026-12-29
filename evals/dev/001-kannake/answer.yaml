@@ -1,0 +1,17 @@
+group: clear
+tests: everything in the email, in Finnish
+decision: quote
+issues: []
+claims:
+- field: quantity
+  value: 50
+  source: email
+- field: material
+  value: S235
+  source: email
+- field: thickness
+  value: 3
+  source: email
+- field: bends
+  value: 2
+  source: email

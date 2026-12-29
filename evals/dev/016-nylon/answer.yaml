@@ -1,0 +1,11 @@
+group: clear
+tests: nylon leads to powder bed printing
+decision: quote
+issues: []
+claims:
+- field: quantity
+  value: 150
+  source: email
+- field: material
+  value: PA12
+  source: email

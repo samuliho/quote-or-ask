@@ -1,0 +1,11 @@
+group: clear
+tests: a trade name for the material
+decision: quote
+issues: []
+claims:
+- field: quantity
+  value: 24
+  source: email
+- field: material
+  value: TPU 95A
+  source: email

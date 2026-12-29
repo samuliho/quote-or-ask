@@ -1,0 +1,15 @@
+group: outside
+tests: a steel the shop does not stock
+decision: refer
+issues:
+- material
+claims:
+- field: quantity
+  value: 20
+  source: email
+- field: material
+  value: Hardox 450
+  source: email
+- field: thickness
+  value: 8
+  source: email

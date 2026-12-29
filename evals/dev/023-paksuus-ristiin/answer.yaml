@@ -1,0 +1,21 @@
+group: incomplete
+tests: email and drawing disagree on thickness
+decision: ask
+issues:
+- conflict:thickness
+claims:
+- field: quantity
+  value: 80
+  source: email
+- field: material
+  value: S235
+  source: email
+- field: thickness
+  value: 4
+  source: email
+- field: material
+  value: S235
+  source: drawing
+- field: thickness
+  value: 3
+  source: drawing

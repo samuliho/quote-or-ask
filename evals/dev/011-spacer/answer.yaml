@@ -1,0 +1,11 @@
+group: clear
+tests: filament named in passing
+decision: quote
+issues: []
+claims:
+- field: quantity
+  value: 40
+  source: email
+- field: material
+  value: PETG
+  source: email

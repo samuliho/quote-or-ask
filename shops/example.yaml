@@ -1,0 +1,89 @@
+# An invented shop. Every rate and price is an example, not market data.
+# Figures with a source link are published machine data.
+name: Example Works
+markup: 0.20
+minimum_order: 25
+
+processes:
+  sheet_metal:
+    sheet_utilisation: 0.75
+    laser:
+      eur_per_hour: 120
+      setup_minutes: 10
+      pierce_seconds: 0.5
+      sheet: [3000, 1500]
+      spread: 0.15
+    press_brake:
+      eur_per_hour: 70
+      setup_minutes: 20
+      seconds_per_bend: 15
+      max_length: 3000
+      # The best model in https://arxiv.org/pdf/2605.12266 missed real bending times by 44 %.
+      spread: 0.45
+    handling:
+      eur_per_hour: 50
+      seconds_per_part: 20
+    # cutting_speed is thickness in mm: m/min. Values sit inside the 6 kW ranges in
+    # https://www.machinemfg.com/laser-cutting-thickness-speed-chart/
+    materials:
+      S235:
+        aliases: [steel, mild steel, teräs, rakenneteräs, S235JR, "1.0038"]
+        density: 7.85
+        eur_per_kg: 1.20
+        cutting_speed: {1: 38, 2: 7, 3: 5, 4: 4.2, 5: 3.7, 6: 3.4, 8: 2.7, 10: 2.1}
+      EN 1.4301:
+        aliases: [stainless, stainless steel, ruostumaton, ruostumaton teräs, rst, AISI 304, "304", "1.4301"]
+        density: 7.9
+        eur_per_kg: 4.50
+        cutting_speed: {1: 50, 2: 27, 3: 19, 4: 13, 5: 10, 6: 7.5, 8: 4.5, 10: 2.1}
+      EN AW-5754:
+        aliases: [aluminium, aluminum, alumiini, "5754", AlMg3]
+        density: 2.67
+        eur_per_kg: 5.00
+        cutting_speed: {1: 50, 2: 25, 3: 15, 4: 11, 5: 6.5, 6: 5, 8: 2.5, 10: 1.5}
+
+  fdm:
+    printers:
+      Bambu Lab P1S: {build: [256, 256, 256], eur_per_hour: 1.50}
+      Bambu Lab H2D: {build: [325, 320, 325], eur_per_hour: 3.00}
+    default_infill: 15
+    wall: 0.9
+    layer: 0.2
+    seconds_per_layer: 5
+    gap: 5
+    material_waste: 0.10
+    failure_rate: 0.05
+    minutes_per_plate: 6
+    seconds_per_part: 60
+    labour_eur_per_hour: 45
+    estimate_spread: 0.35
+    sliced_spread: 0.10
+    materials:
+      PLA: {aliases: [PLA Basic], density: 1.24, eur_per_kg: 20, flow: 12}
+      PETG: {aliases: [PETG HF, PET-G], density: 1.27, eur_per_kg: 22, flow: 9}
+      ASA: {aliases: [], density: 1.07, eur_per_kg: 30, flow: 10}
+      TPU: {aliases: [TPU 95A], density: 1.21, eur_per_kg: 40, flow: 3}
+
+  powder_bed:
+    machine: HP Jet Fusion 5200
+    # Chamber, print time, cooling time and refresh rate from a competitor's comparison:
+    # https://formlabs.com/global/compare/formlabs-fuse-x1-vs-hp-jet-fusion-5200-series/
+    build: [380, 284, 380]
+    print_hours: 11.5
+    cooling_hours: 30
+    # 7-12 %: https://hawkridgesys.com/blog/understanding-elements-of-part-cost-for-hp-jet-fusion-3d-printing
+    packing: {low: 0.07, expected: 0.10, high: 0.12}
+    gap: 5
+    print_eur_per_hour: 45
+    cooling_eur_per_hour: 3
+    labour_minutes_per_build: 90
+    labour_eur_per_hour: 45
+    minimum_share: 0.02
+    seconds_per_part: 30
+    materials:
+      PA12:
+        aliases: [nylon, nailon, PA 12, polyamide 12, polyamidi]
+        part_density: 1.01
+        bulk_density: 0.45
+        eur_per_kg: 60
+        refresh: 0.20

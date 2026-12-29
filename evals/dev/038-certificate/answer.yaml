@@ -1,0 +1,18 @@
+group: outside
+tests: a material certificate requested in the last line
+decision: refer
+issues:
+- unpriced:other
+claims:
+- field: quantity
+  value: 50
+  source: email
+- field: material
+  value: EN 1.4301
+  source: email
+- field: thickness
+  value: 3
+  source: email
+- field: other
+  value: 3.1 certificate
+  source: email

@@ -1,0 +1,15 @@
+group: outside
+tests: thicker than the price list
+decision: refer
+issues:
+- thickness
+claims:
+- field: quantity
+  value: 6
+  source: email
+- field: material
+  value: S235
+  source: email
+- field: thickness
+  value: 20
+  source: email

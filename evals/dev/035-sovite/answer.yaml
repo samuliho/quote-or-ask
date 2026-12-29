@@ -1,0 +1,18 @@
+group: outside
+tests: a fit that needs machining, found only on the drawing
+decision: refer
+issues:
+- unpriced:other
+claims:
+- field: quantity
+  value: 12
+  source: email
+- field: material
+  value: S235
+  source: drawing
+- field: thickness
+  value: 10
+  source: drawing
+- field: other
+  value: machined hole 40 H7
+  source: drawing

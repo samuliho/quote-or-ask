@@ -1,0 +1,12 @@
+group: incomplete
+tests: a model with a hole in its surface
+decision: ask
+issues:
+- not-watertight
+claims:
+- field: quantity
+  value: 30
+  source: email
+- field: material
+  value: PA12
+  source: email

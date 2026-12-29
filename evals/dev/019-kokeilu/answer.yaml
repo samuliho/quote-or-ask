@@ -1,0 +1,11 @@
+group: clear
+tests: one test piece now, a series only mentioned
+decision: quote
+issues: []
+claims:
+- field: quantity
+  value: 1
+  source: email
+- field: material
+  value: PA12
+  source: email

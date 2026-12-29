@@ -1,0 +1,15 @@
+group: incomplete
+tests: an outline that is not closed
+decision: ask
+issues:
+- open-contour
+claims:
+- field: quantity
+  value: 10
+  source: email
+- field: material
+  value: EN AW-5754
+  source: email
+- field: thickness
+  value: 3
+  source: email

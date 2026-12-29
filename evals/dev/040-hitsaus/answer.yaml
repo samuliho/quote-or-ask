@@ -1,0 +1,18 @@
+group: outside
+tests: welding on top of a part that could be priced
+decision: refer
+issues:
+- unpriced:other
+claims:
+- field: quantity
+  value: 30
+  source: email
+- field: material
+  value: S235
+  source: email
+- field: thickness
+  value: 5
+  source: email
+- field: other
+  value: weld four M8 nuts
+  source: email

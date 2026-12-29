@@ -1,0 +1,53 @@
+[project]
+name = "quote-or-ask"
+version = "0.1.0"
+description = "Prices manufacturing requests, or says exactly what is missing."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = [
+  "ezdxf>=1.4",
+  "lxml>=5",
+  "networkx>=3",
+  "pydantic>=2.10",
+  "pyyaml>=6",
+  "trimesh>=4.6",
+]
+
+[project.scripts]
+quote-or-ask = "quote_or_ask.cli:main"
+
+# A process is found through this entry point group, so a separate package can add its own.
+[project.entry-points."quote_or_ask.processes"]
+sheet_metal = "quote_or_ask.processes.sheet_metal:SheetMetal"
+fdm = "quote_or_ask.processes.fdm:FilamentPrinting"
+powder_bed = "quote_or_ask.processes.powder_bed:PowderBed"
+
+[dependency-groups]
+dev = ["reportlab>=4", "shapely>=2", "mapbox-earcut>=1", "pytest>=8", "ruff>=0.9", "mypy>=1.14", "types-PyYAML", "lxml-stubs"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/quote_or_ask"]
+
+[tool.ruff]
+line-length = 100
+[tool.pytest.ini_options]
+pythonpath = [".", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+[tool.ruff.lint.per-file-ignores]
+"evals/cases_*.py" = ["E501"]  # customer emails keep their own line breaks
+
+[tool.mypy]
+strict = true
+files = ["src"]
+[[tool.mypy.overrides]]
+module = ["ezdxf.*", "trimesh.*"]
+ignore_missing_imports = true
+follow_imports = "skip"

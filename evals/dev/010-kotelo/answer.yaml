@@ -1,0 +1,17 @@
+group: clear
+tests: bends only in the file and the drawing
+decision: quote
+issues: []
+claims:
+- field: quantity
+  value: 60
+  source: email
+- field: material
+  value: EN AW-5754
+  source: drawing
+- field: thickness
+  value: 2
+  source: drawing
+- field: bends
+  value: 2
+  source: drawing

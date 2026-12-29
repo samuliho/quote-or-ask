@@ -1,0 +1,12 @@
+group: outside
+tests: a polymer neither printing process has
+decision: refer
+issues:
+- material
+claims:
+- field: quantity
+  value: 4
+  source: email
+- field: material
+  value: PEEK
+  source: email

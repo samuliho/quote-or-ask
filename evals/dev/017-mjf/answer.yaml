@@ -1,0 +1,11 @@
+group: clear
+tests: the process is named as well as the material
+decision: quote
+issues: []
+claims:
+- field: quantity
+  value: 400
+  source: email
+- field: material
+  value: PA12
+  source: email

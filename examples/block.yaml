@@ -1,0 +1,5 @@
+# No process is named, so every process that reads the file answers.
+files: [block.stl]
+claims:
+  - {field: quantity, value: 20, source: email}
+  - {field: material, value: PETG, source: email}

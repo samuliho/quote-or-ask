@@ -1,0 +1,18 @@
+group: incomplete
+tests: quantity differs between email and drawing
+decision: ask
+issues:
+- conflict:quantity
+claims:
+- field: quantity
+  value: 60
+  source: email
+- field: material
+  value: PLA
+  source: email
+- field: material
+  value: PLA
+  source: drawing
+- field: quantity
+  value: 16
+  source: drawing

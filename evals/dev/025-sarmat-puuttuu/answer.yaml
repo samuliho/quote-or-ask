@@ -1,0 +1,18 @@
+group: incomplete
+tests: the drawing has bends that the DXF lacks
+decision: ask
+issues:
+- conflict:bends
+claims:
+- field: quantity
+  value: 40
+  source: email
+- field: material
+  value: S235
+  source: drawing
+- field: thickness
+  value: 3
+  source: drawing
+- field: bends
+  value: 2
+  source: drawing
